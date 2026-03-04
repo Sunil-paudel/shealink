@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "receptionist",
+      "description": "Professional receptionist in a school office",
+      "imageUrl": "https://picsum.photos/seed/receptionist/400/400",
+      "imageHint": "professional receptionist"
+    },
+    {
+      "id": "student1",
+      "description": "High school student",
+      "imageUrl": "https://picsum.photos/seed/student1/400/400",
+      "imageHint": "student profile"
+    },
+    {
+      "id": "parent1",
+      "description": "Professional parent",
+      "imageUrl": "https://picsum.photos/seed/parent1/400/400",
+      "imageHint": "parent profile"
+    },
+    {
+      "id": "school-campus",
+      "description": "Skyline Higher Secondary School Campus",
+      "imageUrl": "https://picsum.photos/seed/school/800/400",
+      "imageHint": "school campus"
+    }
+  ]
 }
