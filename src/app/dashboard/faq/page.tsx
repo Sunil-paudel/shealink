@@ -6,8 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Sparkles, HelpCircle, Send, User, Bot, Loader2 } from 'lucide-react';
+import { Sparkles, HelpCircle, Send, User, Bot, Loader2, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 type ChatMessage = {
   role: 'user' | 'assistant';
@@ -15,6 +16,7 @@ type ChatMessage = {
 };
 
 export default function FAQPage() {
+  const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: 'assistant', content: "Hello! I'm the Skyline School Assistant. Ask me anything about policies, upcoming events, or general info!" }
   ]);
