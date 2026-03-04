@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MessageSquare, HelpCircle, Users, Bell, ArrowRight, Calendar, BookOpen } from 'lucide-react';
+import { MessageSquare, HelpCircle, Users, Bell, Terminal, Calendar, Cpu } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
@@ -16,21 +16,21 @@ export default function DashboardPage() {
   }, []);
 
   const quickActions = [
-    { title: 'Open Chat', desc: 'Message teachers or staff', icon: MessageSquare, href: '/dashboard/chat', color: 'bg-blue-500' },
-    { title: 'AI Help', desc: 'Ask about school policies', icon: HelpCircle, href: '/dashboard/faq', color: 'bg-teal-500' },
-    { title: 'Directory', desc: 'Find classmates or staff', icon: Users, href: '/dashboard/directory', color: 'bg-purple-500' },
+    { title: 'Open Chat', desc: 'Message faculty or mentors', icon: MessageSquare, href: '/dashboard/chat', color: 'bg-blue-500' },
+    { title: 'AI Research Assistant', desc: 'Ask about curriculum & labs', icon: HelpCircle, href: '/dashboard/faq', color: 'bg-teal-500' },
+    { title: 'Network Directory', desc: 'Connect with peers & staff', icon: Users, href: '/dashboard/directory', color: 'bg-purple-500' },
   ];
 
   return (
     <div className="p-8 space-y-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-primary">Welcome, {userName}!</h1>
-          <p className="text-muted-foreground mt-1 text-lg">Here's what's happening at Skyline today.</p>
+          <h1 className="text-4xl font-bold text-primary">Welcome to SHEA, {userName}!</h1>
+          <p className="text-muted-foreground mt-1 text-lg">System status: All services operational.</p>
         </div>
         <Button className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg">
           <Bell className="w-4 h-4" />
-          <span>3 New Notifications</span>
+          <span>3 Security Alerts</span>
         </Button>
       </div>
 
@@ -55,8 +55,8 @@ export default function DashboardPage() {
           <CardHeader className="border-b bg-muted/30">
             <div className="flex justify-between items-center">
               <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-primary" />
-                Latest Announcements
+                <Terminal className="w-5 h-5 text-primary" />
+                Latest Institute Announcements
               </CardTitle>
               <Button variant="ghost" size="sm" className="text-primary hover:text-primary hover:bg-primary/10">View All</Button>
             </div>
@@ -64,9 +64,9 @@ export default function DashboardPage() {
           <CardContent className="p-0">
             <div className="divide-y">
               {[
-                { title: 'Annual Sports Day 2024', date: 'Nov 10', tag: 'Event', content: 'Preparations are in full swing for the upcoming sports gala.' },
-                { title: 'Winter Concert Tickets', date: 'Dec 15', tag: 'Admin', content: 'Tickets will be available for purchase starting next Monday.' },
-                { title: 'New Science Lab Protocols', date: 'Oct 20', tag: 'Academic', content: 'Please review the updated safety guidelines for the chemistry lab.' },
+                { title: 'Cybersecurity CTF 2024', date: 'Oct 26', tag: 'Competition', content: 'Registrations are now open for the annual Capture The Flag event.' },
+                { title: 'New AI Model Training Lab', date: 'Oct 15', tag: 'Resource', content: 'Our GPU cluster has been upgraded. Please see the new queue management rules.' },
+                { title: 'Quantum Computing Series', date: 'Dec 05', tag: 'Lecture', content: 'Dr. Sarah Vance will speak on post-quantum cryptography.' },
               ].map((item, i) => (
                 <div key={i} className="p-6 hover:bg-secondary/20 transition-colors flex gap-4">
                   <div className="flex flex-col items-center justify-center w-16 h-16 bg-primary/5 rounded-2xl shrink-0">
@@ -92,26 +92,27 @@ export default function DashboardPage() {
               <Calendar className="w-32 h-32" />
             </div>
             <CardHeader>
-              <CardTitle>Upcoming Event</CardTitle>
-              <CardDescription className="text-primary-foreground/70">Parent-Teacher Conference</CardDescription>
+              <CardTitle>Specialized Event</CardTitle>
+              <CardDescription className="text-primary-foreground/70">AI Innovation Showcase</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="text-3xl font-bold">October 26</div>
-              <p className="text-sm opacity-90">Happening in the school auditorium from 4:00 PM to 7:00 PM.</p>
-              <Button variant="secondary" className="w-full text-primary font-bold">Add to Calendar</Button>
+              <div className="text-3xl font-bold">November 15</div>
+              <p className="text-sm opacity-90">Demonstrate your neural network architectures to industry leaders.</p>
+              <Button variant="secondary" className="w-full text-primary font-bold">Register Project</Button>
             </CardContent>
           </Card>
 
           <Card className="border-none shadow-lg overflow-hidden">
             <div className="relative h-40">
               <Image 
-                src="https://picsum.photos/seed/school/400/200" 
-                alt="School Campus" 
+                src="https://picsum.photos/seed/cyber/400/200" 
+                alt="AI Laboratory" 
                 fill 
                 className="object-cover"
+                data-ai-hint="ai laboratory"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
-                <span className="text-white font-bold">Campus Life Highlights</span>
+                <span className="text-white font-bold">Inside the Neural Lab</span>
               </div>
             </div>
           </Card>

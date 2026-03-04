@@ -18,7 +18,7 @@ type ChatMessage = {
 export default function FAQPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hello! I'm the Skyline School Assistant. Ask me anything about policies, upcoming events, or general info!" }
+    { role: 'assistant', content: "Hello! I'm the SHEA AI Assistant. Ask me anything about our AI and Cybersecurity programs, specialized labs, or institute events!" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -42,17 +42,17 @@ export default function FAQPage() {
       const result = await aiFaqAssistant({ question: userMsg });
       setMessages(prev => [...prev, { role: 'assistant', content: result.answer }]);
     } catch (error) {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I encountered an error processing your request. Please try again later." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I encountered an error. Please try again or contact support@shea.edu.au." }]);
     } finally {
       setIsLoading(false);
     }
   };
 
   const suggestions = [
-    "What are the school hours?",
-    "When is the next parent-teacher conference?",
-    "Tell me about the uniform policy.",
-    "What clubs are available?"
+    "How do I get lab access?",
+    "When is the next CTF competition?",
+    "Tell me about the AI track curriculum.",
+    "What are the GPU cluster rules?"
   ];
 
   return (
@@ -61,9 +61,9 @@ export default function FAQPage() {
         <div>
           <h1 className="text-4xl font-bold text-primary flex items-center gap-3">
             <Sparkles className="w-8 h-8 text-accent" />
-            AI FAQ Assistant
+            SHEA AI Assistant
           </h1>
-          <p className="text-muted-foreground text-lg mt-1">Instant answers for students and parents.</p>
+          <p className="text-muted-foreground text-lg mt-1">Intelligent support for the future tech leaders.</p>
         </div>
       </div>
 
@@ -76,10 +76,10 @@ export default function FAQPage() {
                 <Bot className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-lg">Skyline AI Helper</CardTitle>
+                <CardTitle className="text-lg">Institute Bot</CardTitle>
                 <CardDescription className="flex items-center gap-1.5 text-xs">
                   <span className="w-2 h-2 rounded-full bg-accent" />
-                  Always available for your questions
+                  Online • v2.4 Specialized Core
                 </CardDescription>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function FAQPage() {
           <div className="p-6 border-t bg-white">
             <div className="flex gap-3 items-end max-w-3xl mx-auto">
               <Textarea 
-                placeholder="Ask about uniform policy, admissions, events..."
+                placeholder="Query the SHEA knowledge base..."
                 className="flex-1 min-h-[50px] max-h-[150px] rounded-2xl bg-secondary/30 border-none focus-visible:ring-primary py-3 px-5"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -156,7 +156,7 @@ export default function FAQPage() {
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-primary" />
-                Common Questions
+                Specialized Topics
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -177,10 +177,10 @@ export default function FAQPage() {
               <div className="p-3 bg-white/20 rounded-2xl w-fit">
                 <Info className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-lg leading-tight">Can't find what you're looking for?</h4>
-              <p className="text-xs opacity-90">Our receptionist is available Mon-Fri, 7:30 AM - 4:00 PM for urgent matters.</p>
+              <h4 className="font-bold text-lg leading-tight">Can't resolve your query?</h4>
+              <p className="text-xs opacity-90">Our cybersecurity mentors are available Mon-Fri, 8:30 AM - 6:00 PM.</p>
               <Button variant="secondary" className="w-full font-bold text-accent" onClick={() => router.push('/dashboard/chat')}>
-                Message Receptionist
+                Secure Message Mentors
               </Button>
             </div>
           </Card>

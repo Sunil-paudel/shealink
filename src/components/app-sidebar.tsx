@@ -7,7 +7,7 @@ import {
   Users, 
   LogOut, 
   LayoutDashboard,
-  GraduationCap
+  Cpu
 } from 'lucide-react';
 import {
   Sidebar,
@@ -36,10 +36,10 @@ export function AppSidebar() {
 
   const navItems = [
     { title: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
-    { title: 'Messages', icon: MessageSquare, href: '/dashboard/chat' },
-    { title: 'Directory', icon: Users, href: '/dashboard/directory' },
-    { title: 'AI FAQ Assistant', icon: HelpCircle, href: '/dashboard/faq' },
-    { title: 'Profile', icon: User, href: '/dashboard/profile' },
+    { title: 'Secure Chat', icon: MessageSquare, href: '/dashboard/chat' },
+    { title: 'Network Directory', icon: Users, href: '/dashboard/directory' },
+    { title: 'AI Assistant', icon: HelpCircle, href: '/dashboard/faq' },
+    { title: 'Profile Settings', icon: User, href: '/dashboard/profile' },
   ];
 
   return (
@@ -47,11 +47,11 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3 px-2 py-4">
           <div className="bg-primary p-2 rounded-xl">
-            <GraduationCap className="w-6 h-6 text-white" />
+            <Cpu className="w-6 h-6 text-white" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg text-primary leading-tight">Skyline Link</span>
-            <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Campus Portal</span>
+            <span className="font-bold text-lg text-primary leading-tight">SHEA Link</span>
+            <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">AI & Cybersecurity</span>
           </div>
         </div>
       </SidebarHeader>
