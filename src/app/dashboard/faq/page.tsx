@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
@@ -7,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
-import { Sparkles, HelpCircle, Send, User, Bot, Loader2, Info, Activity } from 'lucide-react';
+import { Sparkles, Send, User, Bot, Loader2, Info, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 
@@ -20,7 +21,7 @@ type ChatMessage = {
 export default function FAQPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hello! I'm the SHEA Intelligent Assistant. I use a three-layer cascade architecture to answer your questions accurately and efficiently. How can I help you today?" }
+    { role: 'assistant', content: "Hello! I'm the SHEA Intelligent Assistant. I use a three-layer cascade architecture (Regex -> Semantic -> LLM) to answer your questions about our AI and Cybersecurity tracks. How can I help you today?" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -32,11 +33,13 @@ export default function FAQPage() {
     }
   }, [messages]);
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return;
+  const handleSend = async (queryText?: string) => {
+    const textToProcess = queryText || input;
+    if (!textToProcess.trim() || isLoading) return;
 
-    const userMsg = input.trim();
-    setInput('');
+    const userMsg = textToProcess.trim();
+    if (!queryText) setInput('');
+    
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
     setIsLoading(true);
 
@@ -158,7 +161,7 @@ export default function FAQPage() {
                 }}
               />
               <Button 
-                onClick={handleSend} 
+                onClick={() => handleSend()} 
                 disabled={isLoading || !input.trim()}
                 className="rounded-2xl h-[50px] px-6 bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
               >
@@ -181,7 +184,7 @@ export default function FAQPage() {
               {suggestions.map((s, i) => (
                 <button
                   key={i}
-                  onClick={() => setInput(s)}
+                  onClick={() => handleSend(s)}
                   className="w-full text-left p-3 rounded-xl border hover:border-primary hover:bg-primary/5 transition-all text-xs font-medium text-muted-foreground hover:text-primary group"
                 >
                   {s}
