@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -6,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Search, Send, Phone, Video, Info, MoreVertical, Circle } from 'lucide-react';
+import { Search, Send, Phone, Video, Info, MoreVertical, Circle, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Message = {
