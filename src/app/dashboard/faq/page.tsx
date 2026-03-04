@@ -20,7 +20,7 @@ type ChatMessage = {
 export default function FAQPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hello! I'm the SHEA AI Assistant. I use a three-layer cascade architecture to answer your questions accurately and efficiently." }
+    { role: 'assistant', content: "Hello! I'm the SHEA Intelligent Assistant. I use a three-layer cascade architecture to answer your questions accurately and efficiently. How can I help you today?" }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -64,7 +64,7 @@ export default function FAQPage() {
   const layerLabels: Record<ResponseLayer, { label: string, color: string }> = {
     'LAYER_1_REGEX': { label: 'Deterministic (Layer 1)', color: 'bg-green-500/10 text-green-600 border-green-200' },
     'LAYER_2_SEMANTIC': { label: 'Semantic (Layer 2)', color: 'bg-blue-500/10 text-blue-600 border-blue-200' },
-    'LAYER_3_LLM': { label: 'LLM Fallback (Layer 3)', color: 'bg-purple-500/10 text-purple-600 border-purple-200' }
+    'LAYER_3_LLM': { label: 'Gemini 2.5 Flash-Lite (Layer 3)', color: 'bg-purple-500/10 text-purple-600 border-purple-200' }
   };
 
   return (
@@ -193,16 +193,14 @@ export default function FAQPage() {
           <Card className="border-none shadow-lg bg-primary text-white p-6">
             <div className="space-y-4">
               <div className="p-3 bg-white/20 rounded-2xl w-fit">
-                <Activity className="w-6 h-6" />
+                <Info className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-lg leading-tight">Hybrid Efficiency</h4>
+              <h4 className="font-bold text-lg leading-tight">Human Escalation</h4>
               <p className="text-xs opacity-90">
-                Layer 1: Regex (Fastest, $0)<br/>
-                Layer 2: Semantic (Accurate, Low Cost)<br/>
-                Layer 3: Gemini (Complex cases only)
+                If the assistant is unsure, you can escalate to our staff. Reception hours: Mon-Fri, 8:30 AM - 4:00 PM.
               </p>
               <Button variant="secondary" className="w-full font-bold text-primary" onClick={() => router.push('/dashboard/chat')}>
-                Human Escalation
+                Message Staff
               </Button>
             </div>
           </Card>

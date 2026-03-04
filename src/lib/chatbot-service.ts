@@ -15,6 +15,10 @@ export interface ChatbotResponse {
 
 /**
  * Main function to process user queries through the cascade.
+ * Following the Project Charter:
+ * Layer 1: Deterministic (Regex)
+ * Layer 2: Semantic (Threshold >= 0.82)
+ * Layer 3: LLM Fallback (Gemini)
  */
 export async function processQuery(query: string): Promise<ChatbotResponse> {
   // --- LAYER 1: JSON Pattern Matching (Deterministic) ---
@@ -29,7 +33,8 @@ export async function processQuery(query: string): Promise<ChatbotResponse> {
 
   // --- LAYER 2: Keyword Similarity Matching (Heuristic Semantic) ---
   const layer2Match = findLayer2Match(query);
-  if (layer2Match && layer2Match.score >= 0.6) {
+  // Charter requirement: Returns best match if similarity score >= 0.82
+  if (layer2Match && layer2Match.score >= 0.82) {
     return {
       answer: layer2Match.item.answer,
       layer: 'LAYER_2_SEMANTIC',
@@ -43,10 +48,9 @@ export async function processQuery(query: string): Promise<ChatbotResponse> {
     return {
       answer: llmResult.answer,
       layer: 'LAYER_3_LLM',
-      confidence: 0.9 // High confidence in LLM's generative capability
+      confidence: 0.9
     };
   } catch (error) {
-    console.error("Chatbot Fallback Error:", error);
     return {
       answer: "I'm having trouble connecting to my central processor. Please contact admin@shea.edu.au for assistance.",
       layer: 'LAYER_3_LLM',
