@@ -1,24 +1,26 @@
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { aiFaqAssistant } from '@/ai/flows/ai-faq-assistant';
+import { processQuery, ChatbotResponse, ResponseLayer } from '@/lib/chatbot-service';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Sparkles, HelpCircle, Send, User, Bot, Loader2, Info } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Sparkles, HelpCircle, Send, User, Bot, Loader2, Info, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 
 type ChatMessage = {
   role: 'user' | 'assistant';
   content: string;
+  layer?: ResponseLayer;
 };
 
 export default function FAQPage() {
   const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: "Hello! I'm the SHEA AI Assistant. Ask me anything about our AI and Cybersecurity programs, specialized labs, or institute events!" }
+    { role: 'assistant', content: "Hello! I'm the SHEA AI Assistant. I use a three-layer cascade architecture to answer your questions accurately and efficiently." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -39,10 +41,14 @@ export default function FAQPage() {
     setIsLoading(true);
 
     try {
-      const result = await aiFaqAssistant({ question: userMsg });
-      setMessages(prev => [...prev, { role: 'assistant', content: result.answer }]);
+      const result: ChatbotResponse = await processQuery(userMsg);
+      setMessages(prev => [...prev, { 
+        role: 'assistant', 
+        content: result.answer,
+        layer: result.layer 
+      }]);
     } catch (error) {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I encountered an error. Please try again or contact support@shea.edu.au." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I encountered an error in my processing layers. Please try again." }]);
     } finally {
       setIsLoading(false);
     }
@@ -52,18 +58,24 @@ export default function FAQPage() {
     "How do I get lab access?",
     "When is the next CTF competition?",
     "Tell me about the AI track curriculum.",
-    "What are the GPU cluster rules?"
+    "What is the uniform policy?"
   ];
+
+  const layerLabels: Record<ResponseLayer, { label: string, color: string }> = {
+    'LAYER_1_REGEX': { label: 'Deterministic (Layer 1)', color: 'bg-green-500/10 text-green-600 border-green-200' },
+    'LAYER_2_SEMANTIC': { label: 'Semantic (Layer 2)', color: 'bg-blue-500/10 text-blue-600 border-blue-200' },
+    'LAYER_3_LLM': { label: 'LLM Fallback (Layer 3)', color: 'bg-purple-500/10 text-purple-600 border-purple-200' }
+  };
 
   return (
     <div className="h-full flex flex-col p-8 max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-4xl font-bold text-primary flex items-center gap-3">
-            <Sparkles className="w-8 h-8 text-accent" />
-            SHEA AI Assistant
+            <Activity className="w-8 h-8 text-accent" />
+            SHEA Intelligent Assistant
           </h1>
-          <p className="text-muted-foreground text-lg mt-1">Intelligent support for the future tech leaders.</p>
+          <p className="text-muted-foreground text-lg mt-1">Hybrid AI Automation: Cost-effective, Accurate, Instant.</p>
         </div>
       </div>
 
@@ -76,10 +88,10 @@ export default function FAQPage() {
                 <Bot className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-lg">Institute Bot</CardTitle>
+                <CardTitle className="text-lg">Cascade Core v2.6</CardTitle>
                 <CardDescription className="flex items-center gap-1.5 text-xs">
-                  <span className="w-2 h-2 rounded-full bg-accent" />
-                  Online • v2.4 Specialized Core
+                  <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                  Active • Regex-Vector-LLM Pipeline
                 </CardDescription>
               </div>
             </div>
@@ -98,7 +110,7 @@ export default function FAQPage() {
                     {msg.role === 'user' ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
                   </div>
                   <div className={cn(
-                    "flex flex-col space-y-1 max-w-[85%]",
+                    "flex flex-col space-y-1.5 max-w-[85%]",
                     msg.role === 'user' ? "items-end" : "items-start"
                   )}>
                     <div className={cn(
@@ -109,6 +121,11 @@ export default function FAQPage() {
                     )}>
                       {msg.content}
                     </div>
+                    {msg.layer && (
+                      <Badge variant="outline" className={cn("text-[10px] font-bold uppercase py-0 px-2", layerLabels[msg.layer].color)}>
+                        {layerLabels[msg.layer].label}
+                      </Badge>
+                    )}
                   </div>
                 </div>
               ))}
@@ -117,8 +134,9 @@ export default function FAQPage() {
                   <div className="w-10 h-10 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0">
                     <Bot className="w-5 h-5" />
                   </div>
-                  <div className="bg-white border px-5 py-4 rounded-3xl rounded-tl-none shadow-sm">
-                    <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                  <div className="bg-white border px-5 py-4 rounded-3xl rounded-tl-none shadow-sm flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 text-primary animate-spin" />
+                    <span className="text-xs text-muted-foreground animate-pulse">Analyzing cascade layers...</span>
                   </div>
                 </div>
               )}
@@ -128,7 +146,7 @@ export default function FAQPage() {
           <div className="p-6 border-t bg-white">
             <div className="flex gap-3 items-end max-w-3xl mx-auto">
               <Textarea 
-                placeholder="Query the SHEA knowledge base..."
+                placeholder="Ask about hours, admissions, labs, or policies..."
                 className="flex-1 min-h-[50px] max-h-[150px] rounded-2xl bg-secondary/30 border-none focus-visible:ring-primary py-3 px-5"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -150,13 +168,13 @@ export default function FAQPage() {
           </div>
         </Card>
 
-        {/* Sidebar - Suggestions */}
+        {/* Sidebar - Architecture Info */}
         <div className="space-y-6">
           <Card className="border-none shadow-lg bg-white">
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-primary" />
-                Specialized Topics
+                <Sparkles className="w-4 h-4 text-primary" />
+                Quick Queries
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -172,15 +190,19 @@ export default function FAQPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-lg bg-accent text-white p-6">
+          <Card className="border-none shadow-lg bg-primary text-white p-6">
             <div className="space-y-4">
               <div className="p-3 bg-white/20 rounded-2xl w-fit">
-                <Info className="w-6 h-6" />
+                <Activity className="w-6 h-6" />
               </div>
-              <h4 className="font-bold text-lg leading-tight">Can't resolve your query?</h4>
-              <p className="text-xs opacity-90">Our cybersecurity mentors are available Mon-Fri, 8:30 AM - 6:00 PM.</p>
-              <Button variant="secondary" className="w-full font-bold text-accent" onClick={() => router.push('/dashboard/chat')}>
-                Secure Message Mentors
+              <h4 className="font-bold text-lg leading-tight">Hybrid Efficiency</h4>
+              <p className="text-xs opacity-90">
+                Layer 1: Regex (Fastest, $0)<br/>
+                Layer 2: Semantic (Accurate, Low Cost)<br/>
+                Layer 3: Gemini (Complex cases only)
+              </p>
+              <Button variant="secondary" className="w-full font-bold text-primary" onClick={() => router.push('/dashboard/chat')}>
+                Human Escalation
               </Button>
             </div>
           </Card>
