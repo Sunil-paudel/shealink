@@ -11,15 +11,18 @@ import { GraduationCap, ShieldCheck } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [role, setRole] = useState('student');
+  const [role, setRole] = useState('receptionist');
+  const [email, setEmail] = useState('admin@shea.edu.au');
+  const [password, setPassword] = useState('admin');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    
     // Simulate auth and store role in a cookie or localStorage for the mock
     localStorage.setItem('user_role', role);
-    localStorage.setItem('user_name', role === 'receptionist' ? 'Sarah Miller' : role === 'parent' ? 'John Doe' : 'Alex Smith');
+    localStorage.setItem('user_name', role === 'receptionist' ? 'Admin Staff' : role === 'parent' ? 'John Doe' : 'Alex Smith');
     
     setTimeout(() => {
       router.push('/dashboard');
@@ -47,7 +50,7 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <Label>I am a...</Label>
                 <RadioGroup 
-                  defaultValue="student" 
+                  defaultValue="receptionist" 
                   className="grid grid-cols-3 gap-4"
                   onValueChange={setRole}
                 >
@@ -55,7 +58,7 @@ export default function LoginPage() {
                     <RadioGroupItem value="student" id="student" className="peer sr-only" />
                     <Label
                       htmlFor="student"
-                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all h-full"
                     >
                       <GraduationCap className="mb-2 h-6 w-6" />
                       Student
@@ -65,7 +68,7 @@ export default function LoginPage() {
                     <RadioGroupItem value="parent" id="parent" className="peer sr-only" />
                     <Label
                       htmlFor="parent"
-                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all h-full"
                     >
                       <ShieldCheck className="mb-2 h-6 w-6" />
                       Parent
@@ -75,7 +78,7 @@ export default function LoginPage() {
                     <RadioGroupItem value="receptionist" id="receptionist" className="peer sr-only" />
                     <Label
                       htmlFor="receptionist"
-                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all"
+                      className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary cursor-pointer transition-all h-full"
                     >
                       <ShieldCheck className="mb-2 h-6 w-6" />
                       Staff
@@ -86,15 +89,28 @@ export default function LoginPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" placeholder="name@skyline.edu" required />
+                <Input 
+                  id="email" 
+                  type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@shea.edu.au" 
+                  required 
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" required />
+                <Input 
+                  id="password" 
+                  type="password" 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required 
+                />
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full bg-primary hover:bg-primary/90 transition-colors" disabled={isLoading}>
+              <Button className="w-full bg-primary hover:bg-primary/90 transition-colors" disabled={isLoading} type="submit">
                 {isLoading ? "Signing in..." : "Enter Portal"}
               </Button>
             </CardFooter>
