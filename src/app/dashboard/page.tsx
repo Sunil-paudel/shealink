@@ -3,17 +3,26 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MessageSquare, HelpCircle, Users, Bell, Terminal, Calendar, Cpu } from 'lucide-react';
+import { MessageSquare, HelpCircle, Users, Bell, Terminal, Calendar, ShieldCheck, Activity } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [userName, setUserName] = useState('');
 
   useEffect(() => {
     setUserName(localStorage.getItem('user_name') || 'Guest');
   }, []);
+
+  const handleStatusCheck = () => {
+    toast({
+      title: "Security Status: Secure",
+      description: "All neural firewalls and encryption protocols are operating within normal parameters.",
+    });
+  };
 
   const quickActions = [
     { title: 'Open Chat', desc: 'Message faculty or mentors', icon: MessageSquare, href: '/dashboard/chat', color: 'bg-blue-500' },
@@ -28,9 +37,12 @@ export default function DashboardPage() {
           <h1 className="text-4xl font-bold text-primary">Welcome to SHEA, {userName}!</h1>
           <p className="text-muted-foreground mt-1 text-lg">System status: All services operational.</p>
         </div>
-        <Button className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg">
-          <Bell className="w-4 h-4" />
-          <span>3 Security Alerts</span>
+        <Button 
+          onClick={handleStatusCheck}
+          className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg border-none"
+        >
+          <ShieldCheck className="w-4 h-4" />
+          <span>System Status: Secure</span>
         </Button>
       </div>
 
