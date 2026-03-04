@@ -59,9 +59,9 @@ export default function FAQPage() {
 
   const suggestions = [
     "How do I get lab access?",
+    "Ethics module permissions",
     "When is the next CTF competition?",
-    "Tell me about the AI track curriculum.",
-    "What is the uniform policy?"
+    "Tell me about the AI track curriculum."
   ];
 
   const layerLabels: Record<ResponseLayer, { label: string, color: string }> = {
